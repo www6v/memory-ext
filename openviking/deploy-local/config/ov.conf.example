@@ -1,0 +1,31 @@
+{
+  "service_name": "openviking-server",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 1933
+  },
+  "storage": {
+    "workspace": "__WORKSPACE__",
+    "vectordb": {
+      "name": "context",
+      "backend": "local"
+    },
+    "agfs": {
+      "backend": "local"
+    }
+  },
+  "embedding": {
+    "dense": {
+      "provider": "local",
+      "model": "bge-small-zh-v1.5-f16",
+      "dimension": 512
+    }
+  },
+  "vlm": {
+    "provider": "litellm",
+    "model": "anthropic/claude-sonnet-5",
+    "api_base": "http://127.0.0.1:15721",
+    "api_key": "${ANTHROPIC_AUTH_TOKEN}",
+    "max_retries": 2
+  }
+}

@@ -1,0 +1,38 @@
+# ============================================================
+# OpenViking local deployment — openviking/deploy-local/
+# ============================================================
+
+# 实际运行配置：可能写入真实 API Key，绝不提交；模板见 ov.conf.example
+openviking/deploy-local/config/ov.conf
+openviking/deploy-local/config/ov.conf.bak*
+openviking/deploy-local/config/*.local
+
+# 运行期状态：工作区数据、日志、PID
+openviking/deploy-local/data/
+openviking/deploy-local/logs/
+openviking/deploy-local/run/
+
+# 本地无 root 构建工具链（make/ld/ranlib shim、OpenSSL 头文件与静态库等）
+openviking/deploy-local/tools/
+
+# Python 缓存
+openviking/deploy-local/**/__pycache__/
+openviking/deploy-local/**/*.pyc
+
+# ============================================================
+# TencentDB-Agent-Memory local deployment — TencentDB-Agent-Memory/deploy-local/
+# ============================================================
+
+# 实际配置/密钥：本地生成，绝不提交；模板见同名 *.example
+TencentDB-Agent-Memory/deploy-local/config.env
+TencentDB-Agent-Memory/deploy-local/.admin-key
+TencentDB-Agent-Memory/deploy-local/.env
+
+# start.sh 生成的运行配置（含 LLM / 内部凭据明文），只放行 *.example 模板
+TencentDB-Agent-Memory/deploy-local/conf/*
+!TencentDB-Agent-Memory/deploy-local/conf/*.example
+
+# 运行期状态：SQLite/记忆数据、日志、PID
+TencentDB-Agent-Memory/deploy-local/data/
+TencentDB-Agent-Memory/deploy-local/logs/
+TencentDB-Agent-Memory/deploy-local/run/

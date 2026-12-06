@@ -1,0 +1,18 @@
+# memory-core 配置示例（由 start.sh 根据 config.env 生成，每次启动覆盖）。
+# 真实文件 conf/tdai-gateway.yaml 含 API Key，已被 .gitignore 忽略；本文件仅作结构参考。
+server:
+  host: 127.0.0.1
+  port: 8420
+
+storage:
+  dataDir: "<DATA_DIR>/memory-core"
+
+llm:
+  baseUrl: "https://api.example.com/v1"
+  apiKey: "<MEMORY_LLM_API_KEY>"
+  model: "<MEMORY_LLM_MODEL>"
+  maxTokens: 32000
+  timeoutMs: 300000
+
+memory:
+  promptMode: code

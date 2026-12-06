@@ -1,0 +1,11 @@
+{
+  "instances": [
+    {
+      "id": "default",
+      "name": "default",
+      "gateway_endpoint": "http://127.0.0.1:8420",
+      "proxy_endpoint": "http://127.0.0.1:8096",
+      "api_key": "<MEMORY_CORE_GATEWAY_API_KEY 或 local>"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Local reproduction overlay for TencentCloud/TencentDB-Agent-Memory#2055.
+# Boots the shipped headless profile, points its real DeepSeek Messages adapter
+# (llm-deepseek, provider deepseek-official) at a capturing HTTP server, and
+# enables time-context at every eligible step (refreshIntervalMs: 0).
+- id: headless-startup
+  disabled: true
+
+- id: headless-runner
+  disabled: true
+
+- id: agent-loop
+  config:
+    agents:
+      - id: main
+        provider: deepseek-official
+        model: deepseek-flash
+        cwd: !!js process.cwd()
+
+- id: session-persistence-jsonl
+  config:
+    root: './.sessions'
+    compression: none
+
+- insert:
+    - id: time-context
+      name: '@deepseek-ai/dsh-time-context'
+      config:
+        refreshIntervalMs: 0
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()
+
+# Not needed for a headless turn; its ./typert exports point at unbuilt lib/.
+- id: typert-loader
+  disabled: true
+- id: typert
+  disabled: true

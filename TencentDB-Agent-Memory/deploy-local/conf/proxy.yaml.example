@@ -1,0 +1,61 @@
+# proxy 配置示例（由 start.sh 根据 config.env 生成，每次启动覆盖）。
+# 真实文件 conf/proxy.yaml 含 API Key，已被 .gitignore 忽略；本文件仅作结构参考。
+server:
+  host: 127.0.0.1
+  port: 8096
+  forwardTimeoutMs: 600000
+
+upstream:
+  url: "https://api.example.com/v1"
+  apiKey: "<PROXY_UPSTREAM_API_KEY>"
+
+log:
+  file: "<DATA_DIR>/proxy/logs/proxy.log"
+  level: info
+  backend: console
+
+tdai:
+  enabled: false
+  endpoint: "http://127.0.0.1:8420"
+  apiKey: "<MEMORY_CORE_GATEWAY_API_KEY 或 local>"
+  serviceId: default
+  memory:
+    enabled: true
+    inject: true
+    writeL0: true
+    recallL1: true
+    injectL2L3: true
+
+skill:
+  endpoint: "http://127.0.0.1:8420"
+  serviceToken: "<MEMORY_CORE_GATEWAY_API_KEY 或 local>"
+
+knowledge:
+  enabled: false
+  endpoint: "http://127.0.0.1:8420"
+  serviceToken: "<MEMORY_CORE_GATEWAY_API_KEY 或 local>"
+  serviceId: default
+
+auth:
+  enabled: false
+  url: "http://127.0.0.1:8420"
+  timeoutMs: 5000
+
+sessionInit:
+  enabled: false
+  maxRetries: 3
+  injectAgentContext: true
+  injectTaskContext: true
+
+costGuard:
+  enabled: false
+
+injection:
+  enabled: true
+  injectors:
+    - skill
+    - knowledge
+    - tdai-memory
+
+redis:
+  enabled: false

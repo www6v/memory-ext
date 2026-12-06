@@ -1,0 +1,22 @@
+
+=== request #1 (main) ===
+userMessage = {"role":"user","content":"请帮我把发布窗口改到周五\n\nTime sampled while preparing turn 1, step 1: 2026-12-04T23:01:35+08:00[Asia/Shanghai]\nBrowser time zone for this request: unavailable. Ask the user to clarify otherwise-unqualified dates and times.\nElapsed since the preceding model-visible message: unavailable."}
+userLen (client.ts log field) = 275
+L0 addConversation payload messages = [{"role":"user","content":"请帮我把发布窗口改到周五\n\nTime sampled while preparing turn 1, step 1: 2026-12-04T23:01:35+08:00[Asia/Shanghai]\nBrowser time zone for this request: unavailable. Ask the user to clarify otherwise-unqualified dates and times.\nElapsed since the preceding model-visible message: unavailable."},{"role":"assistant","content":"assistant reply for step 1"}]
+
+=== request #2 (main) ===
+userMessage = {"role":"user","content":"Generate the session title from this JSON array of human messages:\n[{\"seq\":8,\"text\":\"请帮我把发布窗口改到周五\"}]"}
+userLen (client.ts log field) = 100
+L0 addConversation payload messages = [{"role":"user","content":"Generate the session title from this JSON array of human messages:\n[{\"seq\":8,\"text\":\"请帮我把发布窗口改到周五\"}]"},{"role":"assistant","content":"assistant reply for step 2"}]
+
+=== request #3 (main) ===
+userMessage = {"role":"user","content":"请帮我把发布窗口改到周五\n\nTime sampled while preparing turn 1, step 1: 2026-12-04T23:01:35+08:00[Asia/Shanghai]\nBrowser time zone for this request: unavailable. Ask the user to clarify otherwise-unqualified dates and times.\nElapsed since the preceding model-visible message: unavailable."}
+userLen (client.ts log field) = 275
+L0 addConversation payload messages = [{"role":"user","content":"请帮我把发布窗口改到周五\n\nTime sampled while preparing turn 1, step 1: 2026-12-04T23:01:35+08:00[Asia/Shanghai]\nBrowser time zone for this request: unavailable. Ask the user to clarify otherwise-unqualified dates and times.\nElapsed since the preceding model-visible message: unavailable."},{"role":"assistant","content":"assistant reply for step 3"}]
+
+=== request #4 (main) ===
+userMessage = {"role":"user","content":"再帮我确认一下周报"}
+userLen (client.ts log field) = 9
+L0 addConversation payload messages = [{"role":"user","content":"再帮我确认一下周报"},{"role":"assistant","content":"assistant reply for step 4"}]
+
+total L0 writes for one user turn + one follow-up turn: 4
