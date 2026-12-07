@@ -1,0 +1,31 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": @HOST_PORT@,
+    "auth_mode": "api_key",
+    "root_api_key": "@ROOT_API_KEY@",
+    "cors_origins": ["*"]
+  },
+  "storage": {
+    "workspace": "./data",
+    "agfs": { "backend": "local" },
+    "vectordb": { "backend": "local" }
+  },
+  "vlm": {
+    "provider": "@VLM_PROVIDER@",
+    "api_base": "@VLM_API_BASE@",
+    "api_key": "@MINIMAX_API_KEY@",
+    "model": "@VLM_MODEL@"
+  },
+  "embedding": {
+    "dense": {
+      "provider": "@EMBED_PROVIDER@",
+      "api_base": "@EMBED_API_BASE@",
+      "api_key": "@MINIMAX_API_KEY@",
+      "model": "@EMBED_MODEL@",
+      "dimension": @EMBED_DIMENSION@,
+      "query_param": "query",
+      "document_param": "db"
+    }
+  }
+}
